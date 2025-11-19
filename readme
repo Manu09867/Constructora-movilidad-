@@ -1,0 +1,79 @@
+Este proyecto implementa una API con autenticación JWT, manejo de usuarios, proyectos, vehículos y reportes almacenados en MongoDB Atlas.
+
+- Instalación.
+
+1. Instalar dependencias
+npm install express mongoose dotenv bcryptjs jsonwebtoken
+npm install -D nodemon
+
+2. Crear archivo .env en la raíz
+MONGO_URI=tu_conexion_atlas
+JWT_SECRET=clave_jwt
+JWT_EXPIRES_IN=1h
+PORT=3000
+
+
+- Ejecutar el servidor
+
+node app.js
+
+
+Servidor en:
+
+http://localhost:3000
+
+
+- Cargar datos de ejemplo
+
+Ir a /scripts:
+
+cd scripts
+
+Cargar usuarios:
+node cargarUsuarios.js
+
+
+Crea:
+
+admin@ejemplo.com
+ / admin123
+
+analista@ejemplo.com
+ / analista123
+
+visitante@ejemplo.com
+ / visitante123
+
+- Flujo para usar la API
+
+1. Login
+POST /api/auth/login
+
+
+Body:
+
+{
+  "email": "admin@ejemplo.com",
+  "password": "admin123"
+}
+
+
+Respuesta incluye token.
+
+2. Usar token en rutas protegidas
+
+En Postman → Headers:
+
+Authorization: Bearer <TOKEN>
+
+- Reportes
+Obtener accesos:
+GET /api/reportes/accesos
+
+
+Parámetros opcionales:
+
+?desde=2024-01-01&hasta=2024-12-31&page=1&limit=10
+
+
+Solo roles admin y analista pueden ver reportes.
